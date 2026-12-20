@@ -61,6 +61,7 @@
   --intro-top-phone: var(--space-8);
   --intro-bottom-phone: calc(var(--section-space-tablet) + var(--heading-lead));
   --intro-gap-phone: var(--space-7);       /* portrait → name on phones */
+  --intro-lift: 10svh;     /* the centred introduction sits this much (half of it) above the middle of the first screen; 0 on phones */
   --intro-screen: calc(100svh - var(--bar-height));   /* the introduction fills the first screen below the top bar, so Research shows only after scrolling (100svh = visible height with the browser bars shown) */
   --bio-gap-phone: var(--space-6);         /* role line → text on phones */
   --buttons-gap-phone: var(--space-7);     /* text → buttons on phones */
@@ -228,7 +229,7 @@ section { padding: var(--section-space) 0; }
 /* home intro */
 .intro { padding: var(--intro-top) 0 var(--intro-bottom); border-bottom: var(--line-width) solid var(--line);
          min-height: var(--intro-screen); display: flex; flex-direction: column; justify-content: center; }   /* content centred on the first screen */
-.intro > .wrap { width: 100%; }   /* line between the introduction and Research (both white) */
+.intro > .wrap { width: 100%; margin-bottom: var(--intro-lift); }   /* line between the introduction and Research (both white) */
 .intro .grid { display: grid; grid-template-columns: var(--portrait-width) 1fr; gap: var(--space-12); align-items: center; }
 .portrait { width: var(--portrait-width); max-width: 100%; aspect-ratio: var(--portrait-frame); object-fit: cover; border-radius: var(--radius-lg); }
 .portrait.cutout { border-radius: 0; background: none; object-fit: contain; object-position: center bottom; aspect-ratio: var(--portrait-aspect); height: auto;   /* the picture's own proportions: no empty band above the head, space kept while it loads */
@@ -430,7 +431,7 @@ footer a { color: var(--text-2); display: inline-block; padding: var(--link-pad)
   section { padding: var(--section-space-tablet) 0; }
   :root { --head-gap: var(--head-gap-phone); --page-end: var(--section-space-tablet); --message-height: var(--message-height-phone); }
   .page-head { padding: var(--space-11) 0 var(--head-gap); }
-  .intro { padding: var(--intro-top-phone) 0 var(--intro-bottom-phone); }
+  .intro { padding: var(--intro-top-phone) 0 var(--intro-bottom-phone); --intro-lift: 0px; }
   .intro .grid { grid-template-columns: 1fr; gap: var(--intro-gap-phone); }
   /* phones: 280 px where the screen is tall enough (owner's Galaxy, 3 Nov); on shorter screens (e.g. iPhone) it shrinks
      just enough to keep Google Scholar · LinkedIn · Contact on the first screen (100svh = visible height without browser bars) */
